@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy Yangyang Academy
 
 on:
   push:
@@ -12,23 +12,34 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 下载主应用与商城模块
+        run: |
+          curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/Jrv2UOcHGH" -o base.html
+          curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/XSDPpfUDOP" -o mall.js
+          ls -l base.html mall.js
+      - name: 组装页面
+        run: |
+          mkdir -p out
+          cp mall.js out/mall.js
+          node -e "const fs=require('fs');const b=fs.readFileSync('base.html','utf8');if(b.length<50000)throw new Error('base too small '+b.length);if(!b.includes('</body>'))throw new Error('no body tag');fs.writeFileSync('out/index.html',b.replace('</body>','<script src=\"mall.js?v=4\"></script>\n</body>'));console.log('built',b.length)"
+          wc -c out/index.html out/mall.js
+      - uses: actions/configure-pages@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+
   deploy:
+    needs: build
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
-      - name: Deploy to GitHub Pages
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4
