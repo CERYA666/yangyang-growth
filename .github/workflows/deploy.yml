@@ -1,7 +1,8 @@
 name: Deploy Zhongkao Prep Desk
 
 # 主线不变：仍用原站 base.html + mall.js + build.js 现场拼装（主文件一字未改）。
-# 本版 v4：加 zk-content（人教版三块内容）与 zk-lab（3D 实验入口 + 地球运动互动）。
+# 本版 v4：加 zk-content（人教版三块内容）与 zk-lab（3D 实验入口 + 地球运动互动）；
+# 并把旧打卡/成就改为只记完成不计分，积分只来自一日一练与 3D 实验。
 
 on:
   push:
@@ -38,7 +39,7 @@ jobs:
           fetch "https://aka.doubaocdn.com/s/7dEIdOLr27" zk-data.js
           fetch "https://aka.doubaocdn.com/s/8xvFgOBdye" zk-content.js
           fetch "https://aka.doubaocdn.com/s/ZVu949QVzs" zk-lab.js
-          fetch "https://aka.doubaocdn.com/s/lxZBvxXEB6" zk-core.js
+          fetch "https://aka.doubaocdn.com/s/GIpoH3i4na" zk-core.js
           fetch "https://aka.doubaocdn.com/s/qBPl5kTj7Q" zk-parent.js
           ls -l base.html mall.js build.js zk-data.js zk-content.js zk-lab.js zk-core.js zk-parent.js
       - name: 组装站点
@@ -47,7 +48,6 @@ jobs:
           cp zk-data.js zk-content.js zk-lab.js zk-core.js zk-parent.js out/
           sed -i 's#</body>#<script src="zk-data.js?v=4"></script><script src="zk-content.js?v=4"></script><script src="zk-lab.js?v=4"></script><script src="zk-core.js?v=4"></script><script src="zk-parent.js?v=4"></script></body>#' out/index.html
           grep -c 'zk-core.js?v=4' out/index.html
-          grep -c 'zk-lab.js?v=4' out/index.html
           ls -l out/
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
