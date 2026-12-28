@@ -1,7 +1,7 @@
 name: Deploy Zhongkao Prep Desk
 
 # 主线不变：仍用原站 base.html + mall.js + build.js 现场拼装（主文件一字未改）。
-# v11：一日一练的「随想」只留给语文；数学等科目交卷只判题，不再弹随想提示。
+# v12：分片偶发 503 时自愈重拉（缺哪片补哪片，不再出现“待录入”假空白）。
 
 on:
   push:
@@ -51,17 +51,17 @@ jobs:
           fetch "https://aka.doubaocdn.com/s/4CbxGR03Fk" zk-drill-data3.js
           fetch "https://aka.doubaocdn.com/s/WMHW3GxZRk" zk-form-data.js
           fetch "https://aka.doubaocdn.com/s/2lsSv1eZzu" zk-drill.js
-          fetch "https://aka.doubaocdn.com/s/Dne68KVQND" zk-core.js
+          fetch "https://aka.doubaocdn.com/s/GogzVPFagV" zk-core.js
           fetch "https://aka.doubaocdn.com/s/8U4XqxJpYO" zk-parent.js
           ls -l base.html mall.js build.js zk-data.js zk-content.js zk-bank-1.js zk-bank-2.js zk-bank-3.js zk-bank-4.js zk-bank.js zk-lab.js zk-eng-data.js zk-eng-data2.js zk-eng.js zk-drill-data.js zk-drill-data2.js zk-drill-data3.js zk-form-data.js zk-drill.js zk-core.js zk-parent.js
       - name: 组装站点
         run: |
           node build.js
           cp zk-data.js zk-content.js zk-bank-1.js zk-bank-2.js zk-bank-3.js zk-bank-4.js zk-bank.js zk-lab.js zk-eng-data.js zk-eng-data2.js zk-eng.js zk-drill-data.js zk-drill-data2.js zk-drill-data3.js zk-form-data.js zk-drill.js zk-core.js zk-parent.js out/
-          sed -i 's#</body>#<script src="zk-data.js?v=11"></script><script src="zk-content.js?v=11"></script><script src="zk-bank-1.js?v=11"></script><script src="zk-bank-2.js?v=11"></script><script src="zk-bank-3.js?v=11"></script><script src="zk-bank-4.js?v=11"></script><script src="zk-bank.js?v=11"></script><script src="zk-lab.js?v=11"></script><script src="zk-eng-data.js?v=11"></script><script src="zk-eng-data2.js?v=11"></script><script src="zk-eng.js?v=11"></script><script src="zk-drill-data.js?v=11"></script><script src="zk-drill-data2.js?v=11"></script><script src="zk-drill-data3.js?v=11"></script><script src="zk-form-data.js?v=11"></script><script src="zk-drill.js?v=11"></script><script src="zk-core.js?v=11"></script><script src="zk-parent.js?v=11"></script></body>#' out/index.html
-          grep -c 'zk-bank.js?v=11' out/index.html
-          grep -c 'zk-core.js?v=11' out/index.html
-          grep -c 'zk-drill-data3.js?v=11' out/index.html
+          sed -i 's#</body>#<script src="zk-data.js?v=12"></script><script src="zk-content.js?v=12"></script><script src="zk-bank-1.js?v=12"></script><script src="zk-bank-2.js?v=12"></script><script src="zk-bank-3.js?v=12"></script><script src="zk-bank-4.js?v=12"></script><script src="zk-bank.js?v=12"></script><script src="zk-lab.js?v=12"></script><script src="zk-eng-data.js?v=12"></script><script src="zk-eng-data2.js?v=12"></script><script src="zk-eng.js?v=12"></script><script src="zk-drill-data.js?v=12"></script><script src="zk-drill-data2.js?v=12"></script><script src="zk-drill-data3.js?v=12"></script><script src="zk-form-data.js?v=12"></script><script src="zk-drill.js?v=12"></script><script src="zk-core.js?v=12"></script><script src="zk-parent.js?v=12"></script></body>#' out/index.html
+          grep -c 'zk-bank.js?v=12' out/index.html
+          grep -c 'zk-core.js?v=12' out/index.html
+          grep -c 'zk-drill-data3.js?v=12' out/index.html
           ls -l out/
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
