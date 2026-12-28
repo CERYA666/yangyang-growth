@@ -1,7 +1,7 @@
 name: Deploy Zhongkao Prep Desk
 
 # 主线不变：仍用原站 base.html + mall.js + build.js 现场拼装（主文件一字未改）。
-# 本次去掉学习地图 map.js；追加中考备战台的三个模块：zk-data / zk-core / zk-parent。
+# 本版：去学习地图，接入中考备战台的三个模块（zk-data / zk-core / zk-parent）。
 
 on:
   push:
@@ -23,12 +23,21 @@ jobs:
     steps:
       - name: 下载源码分片
         run: |
-          curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/8UXCybpOKa" -o base.html
-          curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/f3w5ZHwfP5" -o mall.js
-          curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/dJAZcNDVw6" -o build.js
-          curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/7dEIdOLr27" -o zk-data.js
-          curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/bU37McDxPo" -o zk-core.js
-          curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/LEdE2kahaP" -o zk-parent.js
+          fetch() {
+            for i in 1 2 3 4 5; do
+              if curl -fsSL --max-time 60 "$1" -o "$2"; then
+                if [ -s "$2" ]; then echo "ok $2 $(wc -c < "$2") bytes"; return 0; fi
+              fi
+              echo "retry $2 ($i)"; sleep 3
+            done
+            echo "FAILED $2 from $1"; return 1
+          }
+          fetch "https://aka.doubaocdn.com/s/8UXCybpOKa" base.html
+          fetch "https://aka.doubaocdn.com/s/f3w5ZHwfP5" mall.js
+          fetch "https://aka.doubaocdn.com/s/dJAZcNDVw6" build.js
+          fetch "https://aka.doubaocdn.com/s/7dEIdOLr27" zk-data.js
+          fetch "https://aka.doubaocdn.com/s/bU37McDxPo" zk-core.js
+          fetch "https://aka.doubaocdn.com/s/LEdE2kahaP" zk-parent.js
           ls -l base.html mall.js build.js zk-data.js zk-core.js zk-parent.js
       - name: 组装站点
         run: |
