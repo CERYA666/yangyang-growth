@@ -1,7 +1,7 @@
-name: Deploy Yangyang Academy
+name: Deploy Zhongkao Prep Desk
 
-# 仍用她原来的 base.html + mall.js + build.js 拼装发布（主文件一字未改）。
-# 加法：追加 map.js —— 学习地图模块，独立加载、样式自包含，与 mall.js 同一套写法。
+# 主线不变：仍用原站 base.html + mall.js + build.js 现场拼装（主文件一字未改）。
+# 本次去掉学习地图 map.js；追加中考备战台的三个模块：zk-data / zk-core / zk-parent。
 
 on:
   push:
@@ -26,14 +26,16 @@ jobs:
           curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/8UXCybpOKa" -o base.html
           curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/f3w5ZHwfP5" -o mall.js
           curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/dJAZcNDVw6" -o build.js
-          curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/gIWHviVUVl" -o map.js
-          ls -l base.html mall.js build.js map.js
-      - name: 组装站点（原样构建 + 追加学习地图）
+          curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/7dEIdOLr27" -o zk-data.js
+          curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/bU37McDxPo" -o zk-core.js
+          curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/LEdE2kahaP" -o zk-parent.js
+          ls -l base.html mall.js build.js zk-data.js zk-core.js zk-parent.js
+      - name: 组装站点
         run: |
           node build.js
-          cp map.js out/map.js
-          sed -i 's#</body>#<script src="map.js?v=1"></script></body>#' out/index.html
-          grep -c 'map.js?v=1' out/index.html
+          cp zk-data.js zk-core.js zk-parent.js out/
+          sed -i 's#</body>#<script src="zk-data.js?v=1"></script><script src="zk-core.js?v=1"></script><script src="zk-parent.js?v=1"></script></body>#' out/index.html
+          grep -c 'zk-core.js?v=1' out/index.html
           ls -l out/
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
