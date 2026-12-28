@@ -36,15 +36,15 @@ jobs:
           fetch "https://aka.doubaocdn.com/s/f3w5ZHwfP5" mall.js
           fetch "https://aka.doubaocdn.com/s/dJAZcNDVw6" build.js
           fetch "https://aka.doubaocdn.com/s/7dEIdOLr27" zk-data.js
-          fetch "https://aka.doubaocdn.com/s/bU37McDxPo" zk-core.js
-          fetch "https://aka.doubaocdn.com/s/LEdE2kahaP" zk-parent.js
+          fetch "https://aka.doubaocdn.com/s/EpinOQwCtR" zk-core.js
+          fetch "https://aka.doubaocdn.com/s/xWFLoMjdUT" zk-parent.js
           ls -l base.html mall.js build.js zk-data.js zk-core.js zk-parent.js
       - name: 组装站点
         run: |
           node build.js
           cp zk-data.js zk-core.js zk-parent.js out/
-          sed -i 's#</body>#<script src="zk-data.js?v=1"></script><script src="zk-core.js?v=1"></script><script src="zk-parent.js?v=1"></script></body>#' out/index.html
-          grep -c 'zk-core.js?v=1' out/index.html
+          sed -i 's#</body>#<script src="zk-data.js?v=3"></script><script src="zk-core.js?v=3"></script><script src="zk-parent.js?v=3"></script></body>#' out/index.html
+          grep -c 'zk-core.js?v=3' out/index.html
           ls -l out/
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
