@@ -1,8 +1,7 @@
 name: Deploy Zhongkao Prep Desk
 
 # 主线不变：仍用原站 base.html + mall.js + build.js 现场拼装（主文件一字未改）。
-# 本版 v4：加 zk-content（人教版三块内容）与 zk-lab（3D 实验入口 + 地球运动互动）；
-# 并把旧打卡/成就改为只记完成不计分，积分只来自一日一练与 3D 实验。
+# v5：加 zk-bank-1~4 + zk-bank（人教版 44 学期题库）、zk-lab（三门自制互动 + 3D 实验入口）。
 
 on:
   push:
@@ -38,16 +37,22 @@ jobs:
           fetch "https://aka.doubaocdn.com/s/dJAZcNDVw6" build.js
           fetch "https://aka.doubaocdn.com/s/7dEIdOLr27" zk-data.js
           fetch "https://aka.doubaocdn.com/s/8xvFgOBdye" zk-content.js
-          fetch "https://aka.doubaocdn.com/s/ZVu949QVzs" zk-lab.js
-          fetch "https://aka.doubaocdn.com/s/GIpoH3i4na" zk-core.js
-          fetch "https://aka.doubaocdn.com/s/qBPl5kTj7Q" zk-parent.js
-          ls -l base.html mall.js build.js zk-data.js zk-content.js zk-lab.js zk-core.js zk-parent.js
+          fetch "https://aka.doubaocdn.com/s/348b5GUIVB" zk-bank-1.js
+          fetch "https://aka.doubaocdn.com/s/CuxUGXa2x0" zk-bank-2.js
+          fetch "https://aka.doubaocdn.com/s/oLQmceYsvK" zk-bank-3.js
+          fetch "https://aka.doubaocdn.com/s/pIReJD3amG" zk-bank-4.js
+          fetch "https://aka.doubaocdn.com/s/TJ0XhR5WuQ" zk-bank.js
+          fetch "https://aka.doubaocdn.com/s/uvDq21EL3F" zk-lab.js
+          fetch "https://aka.doubaocdn.com/s/SihcT8jzKZ" zk-core.js
+          fetch "https://aka.doubaocdn.com/s/8U4XqxJpYO" zk-parent.js
+          ls -l base.html mall.js build.js zk-data.js zk-content.js zk-bank-1.js zk-bank-2.js zk-bank-3.js zk-bank-4.js zk-bank.js zk-lab.js zk-core.js zk-parent.js
       - name: 组装站点
         run: |
           node build.js
-          cp zk-data.js zk-content.js zk-lab.js zk-core.js zk-parent.js out/
-          sed -i 's#</body>#<script src="zk-data.js?v=4"></script><script src="zk-content.js?v=4"></script><script src="zk-lab.js?v=4"></script><script src="zk-core.js?v=4"></script><script src="zk-parent.js?v=4"></script></body>#' out/index.html
-          grep -c 'zk-core.js?v=4' out/index.html
+          cp zk-data.js zk-content.js zk-bank-1.js zk-bank-2.js zk-bank-3.js zk-bank-4.js zk-bank.js zk-lab.js zk-core.js zk-parent.js out/
+          sed -i 's#</body>#<script src="zk-data.js?v=5"></script><script src="zk-content.js?v=5"></script><script src="zk-bank-1.js?v=5"></script><script src="zk-bank-2.js?v=5"></script><script src="zk-bank-3.js?v=5"></script><script src="zk-bank-4.js?v=5"></script><script src="zk-bank.js?v=5"></script><script src="zk-lab.js?v=5"></script><script src="zk-core.js?v=5"></script><script src="zk-parent.js?v=5"></script></body>#' out/index.html
+          grep -c 'zk-bank.js?v=5' out/index.html
+          grep -c 'zk-core.js?v=5' out/index.html
           ls -l out/
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
