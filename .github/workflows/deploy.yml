@@ -1,7 +1,7 @@
 name: Deploy Zhongkao Prep Desk
 
 # 主线不变：仍用原站 base.html + mall.js + build.js 现场拼装（主文件一字未改）。
-# v8：核心分片改为按学科分版（今日任务、积分条说明、右侧标题都跟科目走）。
+# v9：数学六册课后练习全部铺满（七上→九下 257 题），选项改两列、更紧凑。
 
 on:
   push:
@@ -47,19 +47,21 @@ jobs:
           fetch "https://aka.doubaocdn.com/s/UDc2dEAzGl" zk-eng-data2.js
           fetch "https://aka.doubaocdn.com/s/JiCRkoAioD" zk-eng.js
           fetch "https://aka.doubaocdn.com/s/LhfTC3BS4E" zk-drill-data.js
+          fetch "https://aka.doubaocdn.com/s/QZhaXUB3tb" zk-drill-data2.js
+          fetch "https://aka.doubaocdn.com/s/4CbxGR03Fk" zk-drill-data3.js
           fetch "https://aka.doubaocdn.com/s/WMHW3GxZRk" zk-form-data.js
-          fetch "https://aka.doubaocdn.com/s/lgUgYNDe0l" zk-drill.js
+          fetch "https://aka.doubaocdn.com/s/ohDTkOTp78" zk-drill.js
           fetch "https://aka.doubaocdn.com/s/DVWDA915b8" zk-core.js
           fetch "https://aka.doubaocdn.com/s/8U4XqxJpYO" zk-parent.js
-          ls -l base.html mall.js build.js zk-data.js zk-content.js zk-bank-1.js zk-bank-2.js zk-bank-3.js zk-bank-4.js zk-bank.js zk-lab.js zk-eng-data.js zk-eng-data2.js zk-eng.js zk-drill-data.js zk-form-data.js zk-drill.js zk-core.js zk-parent.js
+          ls -l base.html mall.js build.js zk-data.js zk-content.js zk-bank-1.js zk-bank-2.js zk-bank-3.js zk-bank-4.js zk-bank.js zk-lab.js zk-eng-data.js zk-eng-data2.js zk-eng.js zk-drill-data.js zk-drill-data2.js zk-drill-data3.js zk-form-data.js zk-drill.js zk-core.js zk-parent.js
       - name: 组装站点
         run: |
           node build.js
-          cp zk-data.js zk-content.js zk-bank-1.js zk-bank-2.js zk-bank-3.js zk-bank-4.js zk-bank.js zk-lab.js zk-eng-data.js zk-eng-data2.js zk-eng.js zk-drill-data.js zk-form-data.js zk-drill.js zk-core.js zk-parent.js out/
-          sed -i 's#</body>#<script src="zk-data.js?v=8"></script><script src="zk-content.js?v=8"></script><script src="zk-bank-1.js?v=8"></script><script src="zk-bank-2.js?v=8"></script><script src="zk-bank-3.js?v=8"></script><script src="zk-bank-4.js?v=8"></script><script src="zk-bank.js?v=8"></script><script src="zk-lab.js?v=8"></script><script src="zk-eng-data.js?v=8"></script><script src="zk-eng-data2.js?v=8"></script><script src="zk-eng.js?v=8"></script><script src="zk-drill-data.js?v=8"></script><script src="zk-form-data.js?v=8"></script><script src="zk-drill.js?v=8"></script><script src="zk-core.js?v=8"></script><script src="zk-parent.js?v=8"></script></body>#' out/index.html
-          grep -c 'zk-bank.js?v=8' out/index.html
-          grep -c 'zk-core.js?v=8' out/index.html
-          grep -c 'zk-drill.js?v=8' out/index.html
+          cp zk-data.js zk-content.js zk-bank-1.js zk-bank-2.js zk-bank-3.js zk-bank-4.js zk-bank.js zk-lab.js zk-eng-data.js zk-eng-data2.js zk-eng.js zk-drill-data.js zk-drill-data2.js zk-drill-data3.js zk-form-data.js zk-drill.js zk-core.js zk-parent.js out/
+          sed -i 's#</body>#<script src="zk-data.js?v=9"></script><script src="zk-content.js?v=9"></script><script src="zk-bank-1.js?v=9"></script><script src="zk-bank-2.js?v=9"></script><script src="zk-bank-3.js?v=9"></script><script src="zk-bank-4.js?v=9"></script><script src="zk-bank.js?v=9"></script><script src="zk-lab.js?v=9"></script><script src="zk-eng-data.js?v=9"></script><script src="zk-eng-data2.js?v=9"></script><script src="zk-eng.js?v=9"></script><script src="zk-drill-data.js?v=9"></script><script src="zk-drill-data2.js?v=9"></script><script src="zk-drill-data3.js?v=9"></script><script src="zk-form-data.js?v=9"></script><script src="zk-drill.js?v=9"></script><script src="zk-core.js?v=9"></script><script src="zk-parent.js?v=9"></script></body>#' out/index.html
+          grep -c 'zk-bank.js?v=9' out/index.html
+          grep -c 'zk-core.js?v=9' out/index.html
+          grep -c 'zk-drill-data3.js?v=9' out/index.html
           ls -l out/
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
