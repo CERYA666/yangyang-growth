@@ -1,6 +1,7 @@
 name: Deploy Yangyang Academy
 
-# 恢复：仍用她原来的 base.html + mall.js + build.js 拼装发布（不改主文件，商城作为独立模块追加）。
+# 仍用她原来的 base.html + mall.js + build.js 拼装发布（主文件一字未改）。
+# 加法：追加 map.js —— 学习地图模块，独立加载、样式自包含，与 mall.js 同一套写法。
 
 on:
   push:
@@ -25,9 +26,15 @@ jobs:
           curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/8UXCybpOKa" -o base.html
           curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/f3w5ZHwfP5" -o mall.js
           curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/dJAZcNDVw6" -o build.js
-          ls -l base.html mall.js build.js
-      - name: 组装站点
-        run: node build.js
+          curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/gIWHviVUVl" -o map.js
+          ls -l base.html mall.js build.js map.js
+      - name: 组装站点（原样构建 + 追加学习地图）
+        run: |
+          node build.js
+          cp map.js out/map.js
+          sed -i 's#</body>#<script src="map.js?v=1"></script></body>#' out/index.html
+          grep -c 'map.js?v=1' out/index.html
+          ls -l out/
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
         with:
