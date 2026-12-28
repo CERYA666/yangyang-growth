@@ -1,5 +1,8 @@
 name: Deploy Yangyang Academy
 
+# 发布内容改为仓库内的静态文件（index.html + style.css + data.js + app-1.js/app-2.js），
+# 不再从外部链接拉取 base.html / mall.js / build.js 现场拼装。
+
 on:
   push:
     branches: [main]
@@ -18,14 +21,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: 下载素材
+      - name: 检出
+        uses: actions/checkout@v4
+      - name: 整理发布目录
         run: |
-          curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/8UXCybpOKa" -o base.html
-          curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/f3w5ZHwfP5" -o mall.js
-          curl -sSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/dJAZcNDVw6" -o build.js
-          ls -l base.html mall.js build.js
-      - name: 组装站点
-        run: node build.js
+          mkdir -p out
+          cp index.html style.css data.js app-1.js app-2.js out/
+          printf 'User-agent: *\nDisallow: /\n' > out/robots.txt
+          ls -l out
+      - name: 语法校验
+        run: |
+          node --check out/data.js
+          node --check out/app-1.js
+          node --check out/app-2.js
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
         with:
