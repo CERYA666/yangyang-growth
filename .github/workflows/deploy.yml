@@ -6,7 +6,7 @@ name: Deploy Zhongkao Prep Desk
 # v23 zk-cat.js 换代（动态/生死/领养更丑的猫/连死三只禁养七天/投喂 5-7-6）+ 新增 zk-tools.js（语文数学英语带缩进子项），下线 zk-chn.js。
 # v24 拼音点读改走中文语音（拼音先转汉字），加四声练习与拼读三段连读。
 # v25 道德与法治/历史/地理/生物 各挂四个占位子项（知识点·每日一练·错题复习·知识扩充）；物理/化学子项已备，站里出现这两科即自动挂上。
-# v26 占位页行标签「图表与史料」缩短，桌面不换行。
+# v26 占位页行标签「图表与史料」缩短，桌面不换行；重跑一次（首次构建下载分片失败）。
 
 on:
   push:
@@ -49,7 +49,7 @@ jobs:
           fetch "https://aka.doubaocdn.com/s/sSjDEt5OS0" zk-bank-4.js
           fetch "https://aka.doubaocdn.com/s/TJ0XhR5WuQ" zk-bank.js
           fetch "https://aka.doubaocdn.com/s/jGp12qsU80" zk-lab.js
-          fetch "https://aka.doubaocdn.com/s/uFHNf270pH" zk-eng-data.js
+          fetch "https://aka.doubaocdn.com/s/uFHnF270pH" zk-eng-data.js
           fetch "https://aka.doubaocdn.com/s/UDc2dEAzGl" zk-eng-data2.js
           fetch "https://aka.doubaocdn.com/s/JiCRkoAioD" zk-eng.js
           fetch "https://aka.doubaocdn.com/s/LhfTC3BS4E" zk-drill-data.js
