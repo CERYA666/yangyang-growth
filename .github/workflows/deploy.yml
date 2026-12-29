@@ -2,7 +2,7 @@ name: Deploy Zhongkao Prep Desk
 
 # 主线不变：仍用原站 base.html + mall.js + build.js 现场拼装（主文件一字未改）。
 # v15：侧栏配色改墨绿（暖调），仍只由 zk-theme.js 覆盖 CSS 变量。
-# v16：物理四册填满——公式默写补到 14/14/13/9 张（含新增九上、九下），题库每册 16 题，
+# v17：物理四册填满（修八下浮力读数）——公式默写补到 14/14/13/9 张（含新增九上、九下），题库每册 16 题，
 #      八下/九上/九下各补一个「动手看」互动实验；只改 zk-form-data.js / zk-bank-4.js / zk-lab.js。
 
 on:
@@ -45,7 +45,7 @@ jobs:
           fetch "https://aka.doubaocdn.com/s/oLQmceYsvK" zk-bank-3.js
           fetch "https://aka.doubaocdn.com/s/sSjDEt5OS0" zk-bank-4.js
           fetch "https://aka.doubaocdn.com/s/TJ0XhR5WuQ" zk-bank.js
-          fetch "https://aka.doubaocdn.com/s/kpnT9TUC2i" zk-lab.js
+          fetch "https://aka.doubaocdn.com/s/jGp12qsU80" zk-lab.js
           fetch "https://aka.doubaocdn.com/s/uFHnF270pH" zk-eng-data.js
           fetch "https://aka.doubaocdn.com/s/UDc2dEAzGl" zk-eng-data2.js
           fetch "https://aka.doubaocdn.com/s/JiCRkoAioD" zk-eng.js
@@ -61,10 +61,10 @@ jobs:
         run: |
           node build.js
           cp zk-theme.js zk-data.js zk-content.js zk-bank-1.js zk-bank-2.js zk-bank-3.js zk-bank-4.js zk-bank.js zk-lab.js zk-eng-data.js zk-eng-data2.js zk-eng.js zk-drill-data.js zk-drill-data2.js zk-drill-data3.js zk-form-data.js zk-drill.js zk-core.js zk-parent.js out/
-          sed -i 's#</body>#<script src="zk-theme.js?v=16"></script><script src="zk-data.js?v=16"></script><script src="zk-content.js?v=16"></script><script src="zk-bank-1.js?v=16"></script><script src="zk-bank-2.js?v=16"></script><script src="zk-bank-3.js?v=16"></script><script src="zk-bank-4.js?v=16"></script><script src="zk-bank.js?v=16"></script><script src="zk-lab.js?v=16"></script><script src="zk-eng-data.js?v=16"></script><script src="zk-eng-data2.js?v=16"></script><script src="zk-eng.js?v=16"></script><script src="zk-drill-data.js?v=16"></script><script src="zk-drill-data2.js?v=16"></script><script src="zk-drill-data3.js?v=16"></script><script src="zk-form-data.js?v=16"></script><script src="zk-drill.js?v=16"></script><script src="zk-core.js?v=16"></script><script src="zk-parent.js?v=16"></script></body>#' out/index.html
-          grep -c 'zk-theme.js?v=16' out/index.html
-          grep -c 'zk-drill-data3.js?v=16' out/index.html
-          grep -c 'zk-core.js?v=16' out/index.html
+          sed -i 's#</body>#<script src="zk-theme.js?v=17"></script><script src="zk-data.js?v=17"></script><script src="zk-content.js?v=17"></script><script src="zk-bank-1.js?v=17"></script><script src="zk-bank-2.js?v=17"></script><script src="zk-bank-3.js?v=17"></script><script src="zk-bank-4.js?v=17"></script><script src="zk-bank.js?v=17"></script><script src="zk-lab.js?v=17"></script><script src="zk-eng-data.js?v=17"></script><script src="zk-eng-data2.js?v=17"></script><script src="zk-eng.js?v=17"></script><script src="zk-drill-data.js?v=17"></script><script src="zk-drill-data2.js?v=17"></script><script src="zk-drill-data3.js?v=17"></script><script src="zk-form-data.js?v=17"></script><script src="zk-drill.js?v=17"></script><script src="zk-core.js?v=17"></script><script src="zk-parent.js?v=17"></script></body>#' out/index.html
+          grep -c 'zk-theme.js?v=17' out/index.html
+          grep -c 'zk-drill-data3.js?v=17' out/index.html
+          grep -c 'zk-core.js?v=17' out/index.html
           ls -l out/
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
