@@ -6,6 +6,7 @@ name: Deploy Zhongkao Prep Desk
 # v23 zk-cat.js 换代（动态/生死/领养更丑的猫/连死三只禁养七天/投喂 5-7-6）+ 新增 zk-tools.js（语文数学英语带缩进子项），下线 zk-chn.js。
 # v24 拼音点读改走中文语音（拼音先转汉字），加四声练习与拼读三段连读。
 # v25 道德与法治/历史/地理/生物 各挂四个占位子项（知识点·每日一练·错题复习·知识扩充）；物理/化学子项已备，站里出现这两科即自动挂上。
+# v26 占位页行标签「图表与史料」缩短，桌面不换行。
 
 on:
   push:
@@ -48,7 +49,7 @@ jobs:
           fetch "https://aka.doubaocdn.com/s/sSjDEt5OS0" zk-bank-4.js
           fetch "https://aka.doubaocdn.com/s/TJ0XhR5WuQ" zk-bank.js
           fetch "https://aka.doubaocdn.com/s/jGp12qsU80" zk-lab.js
-          fetch "https://aka.doubaocdn.com/s/uFHnF270pH" zk-eng-data.js
+          fetch "https://aka.doubaocdn.com/s/uFHNf270pH" zk-eng-data.js
           fetch "https://aka.doubaocdn.com/s/UDc2dEAzGl" zk-eng-data2.js
           fetch "https://aka.doubaocdn.com/s/JiCRkoAioD" zk-eng.js
           fetch "https://aka.doubaocdn.com/s/LhfTC3BS4E" zk-drill-data.js
@@ -61,16 +62,16 @@ jobs:
           fetch "https://aka.doubaocdn.com/s/ciaR7HPyeH" zk-geo.js
           fetch "https://aka.doubaocdn.com/s/MJk1N63Gju" zk-geo2.js
           fetch "https://aka.doubaocdn.com/s/lmJVrV3IZS" zk-cat.js
-          fetch "https://aka.doubaocdn.com/s/gNXB84qUr4" zk-tools.js
+          fetch "https://aka.doubaocdn.com/s/9SnkIMAmhU" zk-tools.js
           ls -l base.html build.js zk-theme.js zk-geo.js zk-geo2.js zk-cat.js zk-tools.js zk-core.js zk-parent.js
       - name: 组装站点
         run: |
           node build.js
           cp zk-theme.js zk-data.js zk-content.js zk-bank-1.js zk-bank-2.js zk-bank-3.js zk-bank-4.js zk-bank.js zk-lab.js zk-eng-data.js zk-eng-data2.js zk-eng.js zk-drill-data.js zk-drill-data2.js zk-drill-data3.js zk-form-data.js zk-drill.js zk-core.js zk-parent.js zk-geo.js zk-geo2.js zk-cat.js zk-tools.js out/
-          sed -i 's#</body>#<script src="zk-theme.js?v=25"></script><script src="zk-data.js?v=25"></script><script src="zk-content.js?v=25"></script><script src="zk-bank-1.js?v=25"></script><script src="zk-bank-2.js?v=25"></script><script src="zk-bank-3.js?v=25"></script><script src="zk-bank-4.js?v=25"></script><script src="zk-bank.js?v=25"></script><script src="zk-lab.js?v=25"></script><script src="zk-eng-data.js?v=25"></script><script src="zk-eng-data2.js?v=25"></script><script src="zk-eng.js?v=25"></script><script src="zk-drill-data.js?v=25"></script><script src="zk-drill-data2.js?v=25"></script><script src="zk-drill-data3.js?v=25"></script><script src="zk-form-data.js?v=25"></script><script src="zk-drill.js?v=25"></script><script src="zk-core.js?v=25"></script><script src="zk-tools.js?v=25"></script><script src="zk-parent.js?v=25"></script><script src="zk-geo.js?v=25"></script><script src="zk-geo2.js?v=25"></script><script src="zk-cat.js?v=25"></script></body>#' out/index.html
-          grep -c 'zk-cat.js?v=25' out/index.html
-          grep -c 'zk-tools.js?v=25' out/index.html
-          grep -c 'zk-core.js?v=25' out/index.html
+          sed -i 's#</body>#<script src="zk-theme.js?v=26"></script><script src="zk-data.js?v=26"></script><script src="zk-content.js?v=26"></script><script src="zk-bank-1.js?v=26"></script><script src="zk-bank-2.js?v=26"></script><script src="zk-bank-3.js?v=26"></script><script src="zk-bank-4.js?v=26"></script><script src="zk-bank.js?v=26"></script><script src="zk-lab.js?v=26"></script><script src="zk-eng-data.js?v=26"></script><script src="zk-eng-data2.js?v=26"></script><script src="zk-eng.js?v=26"></script><script src="zk-drill-data.js?v=26"></script><script src="zk-drill-data2.js?v=26"></script><script src="zk-drill-data3.js?v=26"></script><script src="zk-form-data.js?v=26"></script><script src="zk-drill.js?v=26"></script><script src="zk-core.js?v=26"></script><script src="zk-tools.js?v=26"></script><script src="zk-parent.js?v=26"></script><script src="zk-geo.js?v=26"></script><script src="zk-geo2.js?v=26"></script><script src="zk-cat.js?v=26"></script></body>#' out/index.html
+          grep -c 'zk-cat.js?v=26' out/index.html
+          grep -c 'zk-tools.js?v=26' out/index.html
+          grep -c 'zk-core.js?v=26' out/index.html
           ls -l out/
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
