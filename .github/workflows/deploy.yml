@@ -8,8 +8,9 @@ name: Deploy Zhongkao Prep Desk
 # v19：zk-geo.js 阅读器顶栏改墨绿，对齐侧栏。
 # v20：新增 zk-geo2.js —— 地理专区：分章作战表 + 看图判读三关 + 实验与观察 + 讨论题。
 # v21：zk-geo.js 阅读器里去掉标题下的「十一滨江特供」小字。
-# v22：新增 zk-cat.js（成就中心→我的小猫：状态/照料/成长阶段/积分兑换精神奖品；每日计划与学习总览平级）
-#      与 zk-chn.js（语文页基础知识·拼音：声母 23/韵母 24/整体认读 16 + 拼读标调规则 + 小测 3 题）。
+# v22：新增 zk-cat.js（成就中心→我的小猫）与 zk-chn.js（语文页拼音卡片）。
+# v23：zk-cat.js 换代（更耐看的猫 + 喵叫 + 每天上线跳出来讨饭 + 饿死/换更丑的猫/连死三只禁养七天 + 投喂降到 5/7/6 分）；
+#      新增 zk-tools.js（语文/数学/英语侧栏带缩进子项 + 拼音听说读写练五页签 + 各科工具页）；下线 zk-chn.js（拼音改由子项页承担）。
 
 on:
   push:
@@ -64,17 +65,17 @@ jobs:
           fetch "https://aka.doubaocdn.com/s/8U4XqxJpYO" zk-parent.js
           fetch "https://aka.doubaocdn.com/s/ciaR7HPyeH" zk-geo.js
           fetch "https://aka.doubaocdn.com/s/MJk1N63Gju" zk-geo2.js
-          fetch "https://aka.doubaocdn.com/s/uU0cSvajau" zk-cat.js
-          fetch "https://aka.doubaocdn.com/s/gLcLM4w1W8" zk-chn.js
-          ls -l base.html build.js zk-theme.js zk-geo.js zk-geo2.js zk-cat.js zk-chn.js zk-core.js zk-parent.js
+          fetch "https://aka.doubaocdn.com/s/lmJVrV3IZS" zk-cat.js
+          fetch "https://aka.doubaocdn.com/s/pp4WVETGbB" zk-tools.js
+          ls -l base.html build.js zk-theme.js zk-geo.js zk-geo2.js zk-cat.js zk-tools.js zk-core.js zk-parent.js
       - name: 组装站点
         run: |
           node build.js
-          cp zk-theme.js zk-data.js zk-content.js zk-bank-1.js zk-bank-2.js zk-bank-3.js zk-bank-4.js zk-bank.js zk-lab.js zk-eng-data.js zk-eng-data2.js zk-eng.js zk-drill-data.js zk-drill-data2.js zk-drill-data3.js zk-form-data.js zk-drill.js zk-core.js zk-parent.js zk-geo.js zk-geo2.js zk-cat.js zk-chn.js out/
-          sed -i 's#</body>#<script src="zk-theme.js?v=22"></script><script src="zk-data.js?v=22"></script><script src="zk-content.js?v=22"></script><script src="zk-bank-1.js?v=22"></script><script src="zk-bank-2.js?v=22"></script><script src="zk-bank-3.js?v=22"></script><script src="zk-bank-4.js?v=22"></script><script src="zk-bank.js?v=22"></script><script src="zk-lab.js?v=22"></script><script src="zk-eng-data.js?v=22"></script><script src="zk-eng-data2.js?v=22"></script><script src="zk-eng.js?v=22"></script><script src="zk-drill-data.js?v=22"></script><script src="zk-drill-data2.js?v=22"></script><script src="zk-drill-data3.js?v=22"></script><script src="zk-form-data.js?v=22"></script><script src="zk-drill.js?v=22"></script><script src="zk-core.js?v=22"></script><script src="zk-parent.js?v=22"></script><script src="zk-geo.js?v=22"></script><script src="zk-geo2.js?v=22"></script><script src="zk-cat.js?v=22"></script><script src="zk-chn.js?v=22"></script></body>#' out/index.html
-          grep -c 'zk-cat.js?v=22' out/index.html
-          grep -c 'zk-chn.js?v=22' out/index.html
-          grep -c 'zk-core.js?v=22' out/index.html
+          cp zk-theme.js zk-data.js zk-content.js zk-bank-1.js zk-bank-2.js zk-bank-3.js zk-bank-4.js zk-bank.js zk-lab.js zk-eng-data.js zk-eng-data2.js zk-eng.js zk-drill-data.js zk-drill-data2.js zk-drill-data3.js zk-form-data.js zk-drill.js zk-core.js zk-parent.js zk-geo.js zk-geo2.js zk-cat.js zk-tools.js out/
+          sed -i 's#</body>#<script src="zk-theme.js?v=23"></script><script src="zk-data.js?v=23"></script><script src="zk-content.js?v=23"></script><script src="zk-bank-1.js?v=23"></script><script src="zk-bank-2.js?v=23"></script><script src="zk-bank-3.js?v=23"></script><script src="zk-bank-4.js?v=23"></script><script src="zk-bank.js?v=23"></script><script src="zk-lab.js?v=23"></script><script src="zk-eng-data.js?v=23"></script><script src="zk-eng-data2.js?v=23"></script><script src="zk-eng.js?v=23"></script><script src="zk-drill-data.js?v=23"></script><script src="zk-drill-data2.js?v=23"></script><script src="zk-drill-data3.js?v=23"></script><script src="zk-form-data.js?v=23"></script><script src="zk-drill.js?v=23"></script><script src="zk-core.js?v=23"></script><script src="zk-tools.js?v=23"></script><script src="zk-parent.js?v=23"></script><script src="zk-geo.js?v=23"></script><script src="zk-geo2.js?v=23"></script><script src="zk-cat.js?v=23"></script></body>#' out/index.html
+          grep -c 'zk-cat.js?v=23' out/index.html
+          grep -c 'zk-tools.js?v=23' out/index.html
+          grep -c 'zk-core.js?v=23' out/index.html
           ls -l out/
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
