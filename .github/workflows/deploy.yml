@@ -13,6 +13,7 @@ name: Deploy Zhongkao Prep Desk
 # v30 zk-book.js 换成人民教育出版社官方电子课本：44 册书号表（六三学制初中九科），卡上给总目录 + 本册直链 + 筛选四步 + 书号。
 # v31 新增 zk-recite.js：语文「必背课文」「默写课文」做成站内背诵卡——七上 16 篇古诗文按句遮罩、点一句开一句、可朗读；默写页逐句输入比对，错字标红给正确句。
 # v32 zk-book.js 去掉打不开的「本册直链」；新增 zk-toc.js：语文七上「本学期目录」挂在教材卡下面，按课本目录原样排（六单元 + 课外古诗词，含写作/综合性学习），每条可点开看本课内容；第 9 课《从百草园到三味书屋》已做成站内精读页（结构、原文关键段、字词、写法、思考题、背第 2 段）。
+# v33 zk-toc.js：修手机端整页横向溢出（#content .zk-cols 单列改 minmax(0,1fr)），目录卡在 390 宽下 366 宽显示、箭头不丢。
 
 on:
   push:
@@ -71,19 +72,19 @@ jobs:
           fetch "https://aka.doubaocdn.com/s/9SnkIMAmhU" zk-tools.js
           fetch "https://aka.doubaocdn.com/s/VV0n2EtifZ" zk-book.js
           fetch "https://aka.doubaocdn.com/s/8NBY5DFmxq" zk-recite.js
-          fetch "https://aka.doubaocdn.com/s/NZ6pBmp047" zk-toc.js
+          fetch "https://aka.doubaocdn.com/s/OFAv7NN8Dx" zk-toc.js
           ls -l base.html build.js zk-theme.js zk-geo.js zk-geo2.js zk-cat.js zk-tools.js zk-book.js zk-recite.js zk-toc.js zk-core.js zk-parent.js
       - name: 组装站点
         run: |
           node build.js
           cp zk-theme.js zk-data.js zk-content.js zk-bank-1.js zk-bank-2.js zk-bank-3.js zk-bank-4.js zk-bank.js zk-lab.js zk-eng-data.js zk-eng-data2.js zk-eng.js zk-drill-data.js zk-drill-data2.js zk-drill-data3.js zk-form-data.js zk-drill.js zk-core.js zk-parent.js zk-geo.js zk-geo2.js zk-cat.js zk-tools.js zk-book.js zk-recite.js zk-toc.js out/
-          sed -i 's#</body>#<script src="zk-theme.js?v=32"></script><script src="zk-data.js?v=32"></script><script src="zk-content.js?v=32"></script><script src="zk-bank-1.js?v=32"></script><script src="zk-bank-2.js?v=32"></script><script src="zk-bank-3.js?v=32"></script><script src="zk-bank-4.js?v=32"></script><script src="zk-bank.js?v=32"></script><script src="zk-lab.js?v=32"></script><script src="zk-eng-data.js?v=32"></script><script src="zk-eng-data2.js?v=32"></script><script src="zk-eng.js?v=32"></script><script src="zk-drill-data.js?v=32"></script><script src="zk-drill-data2.js?v=32"></script><script src="zk-drill-data3.js?v=32"></script><script src="zk-form-data.js?v=32"></script><script src="zk-drill.js?v=32"></script><script src="zk-core.js?v=32"></script><script src="zk-tools.js?v=32"></script><script src="zk-parent.js?v=32"></script><script src="zk-geo.js?v=32"></script><script src="zk-geo2.js?v=32"></script><script src="zk-cat.js?v=32"></script><script src="zk-book.js?v=32"></script><script src="zk-recite.js?v=32"></script><script src="zk-toc.js?v=32"></script></body>#' out/index.html
-          grep -c 'zk-cat.js?v=32' out/index.html
-          grep -c 'zk-tools.js?v=32' out/index.html
-          grep -c 'zk-core.js?v=32' out/index.html
-          grep -c 'zk-book.js?v=32' out/index.html
-          grep -c 'zk-recite.js?v=32' out/index.html
-          grep -c 'zk-toc.js?v=32' out/index.html
+          sed -i 's#</body>#<script src="zk-theme.js?v=33"></script><script src="zk-data.js?v=33"></script><script src="zk-content.js?v=33"></script><script src="zk-bank-1.js?v=33"></script><script src="zk-bank-2.js?v=33"></script><script src="zk-bank-3.js?v=33"></script><script src="zk-bank-4.js?v=33"></script><script src="zk-bank.js?v=33"></script><script src="zk-lab.js?v=33"></script><script src="zk-eng-data.js?v=33"></script><script src="zk-eng-data2.js?v=33"></script><script src="zk-eng.js?v=33"></script><script src="zk-drill-data.js?v=33"></script><script src="zk-drill-data2.js?v=33"></script><script src="zk-drill-data3.js?v=33"></script><script src="zk-form-data.js?v=33"></script><script src="zk-drill.js?v=33"></script><script src="zk-core.js?v=33"></script><script src="zk-tools.js?v=33"></script><script src="zk-parent.js?v=33"></script><script src="zk-geo.js?v=33"></script><script src="zk-geo2.js?v=33"></script><script src="zk-cat.js?v=33"></script><script src="zk-book.js?v=33"></script><script src="zk-recite.js?v=33"></script><script src="zk-toc.js?v=33"></script></body>#' out/index.html
+          grep -c 'zk-cat.js?v=33' out/index.html
+          grep -c 'zk-tools.js?v=33' out/index.html
+          grep -c 'zk-core.js?v=33' out/index.html
+          grep -c 'zk-book.js?v=33' out/index.html
+          grep -c 'zk-recite.js?v=33' out/index.html
+          grep -c 'zk-toc.js?v=33' out/index.html
           ls -l out/
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
