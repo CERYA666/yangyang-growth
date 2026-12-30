@@ -18,7 +18,12 @@ name: Deploy Zhongkao Prep Desk
 # v35 ①新增 zk-skin.js：侧栏主色换深绿 #1A6A1A，学科页两栏从近似平分改成 8:2（4fr : 1fr），次栏字号收紧；
 #     ②zk-toc.js 课文列表改成「绿色方格课次 + 第N课 篇名（作者）+ 一句要点」；③新增 zk-ver.js + zk-sw.js：Service Worker 让首页直取最新版，另有 zk-ver.txt 版本哨兵兜底，解决改完版要等十分钟才刷新的问题。
 # v36 zk-toc.js 副行去掉「· N 篇」，副标题跟着改写；workflow 分片清单改成数组 + 循环，以后换版本只改 V；下载重试放宽到 8 次 / 90 秒（首次 5 次 / 60 秒在 runner 上超时失败，代码未变）。
-#     注意：out/zk-ver.txt 的内容必须等于 V（现在是 36），换版本时一起改。
+# v37 ①zk-skin.js 侧栏主色换 #00008B（暗蓝），选中态 #E7ECFF 底 + 深蓝字，右栏字号/内边距再收紧；
+#     ②zk-book.js「课本原文」卡从主栏搬到右栏，夹在「本学期学习重点」与「必读书籍」之间（参考辅助，不占主栏）；
+#     ③新增 zk-link.js：「必读书籍」里的《朝花夕拾》《西游记》加识典古籍外链，选读两本标「自主阅读·选做」；
+#       「本学期学习重点」里的《朝花夕拾》《西游记》《论语》点一下跳到「本学期课文」对应条目；
+#     ④新增 zk-week.js：原「每周学习计划表」搬进【每日计划】页，口径改成在线作业为主（一日一练/周练/周试卷），手机端只展开当天。
+#     注意：out/zk-ver.txt 的内容必须等于 V（现在是 37），换版本时一起改。
 
 on:
   push:
@@ -40,8 +45,8 @@ jobs:
     steps:
       - name: 下载源码分片
         run: |
-          V=36
-          INC="zk-theme zk-data zk-content zk-bank-1 zk-bank-2 zk-bank-3 zk-bank-4 zk-bank zk-lab zk-eng-data zk-eng-data2 zk-eng zk-drill-data zk-drill-data2 zk-drill-data3 zk-form-data zk-drill zk-core zk-tools zk-parent zk-geo zk-geo2 zk-cat zk-book zk-recite zk-toc2 zk-toc3 zk-toc4 zk-toc zk-skin zk-ver"
+          V=37
+          INC="zk-theme zk-data zk-content zk-bank-1 zk-bank-2 zk-bank-3 zk-bank-4 zk-bank zk-lab zk-eng-data zk-eng-data2 zk-eng zk-drill-data zk-drill-data2 zk-drill-data3 zk-form-data zk-drill zk-core zk-tools zk-parent zk-geo zk-geo2 zk-cat zk-book zk-recite zk-toc2 zk-toc3 zk-toc4 zk-toc zk-skin zk-link zk-week zk-ver"
           fetch() {
             for i in 1 2 3 4 5 6 7 8; do
               if curl -fsSL --max-time 90 "$1" -o "$2"; then
@@ -77,21 +82,23 @@ jobs:
           fetch "https://aka.doubaocdn.com/s/MJk1N63Gju" zk-geo2.js
           fetch "https://aka.doubaocdn.com/s/FopDKL9OUa" zk-cat.js
           fetch "https://aka.doubaocdn.com/s/9SnkIMAmhU" zk-tools.js
-          fetch "https://aka.doubaocdn.com/s/VV0n2EtifZ" zk-book.js
+          fetch "https://aka.doubaocdn.com/s/EWUQqAehUt" zk-book.js
           fetch "https://aka.doubaocdn.com/s/8NBY5DFmxq" zk-recite.js
           fetch "https://aka.doubaocdn.com/s/P8OBepVdHH" zk-toc2.js
           fetch "https://aka.doubaocdn.com/s/lwysF4hGL7" zk-toc3.js
           fetch "https://aka.doubaocdn.com/s/b6DRYTUe5G" zk-toc4.js
           fetch "https://aka.doubaocdn.com/s/G4DL4Kinft" zk-toc.js
-          fetch "https://aka.doubaocdn.com/s/bC83ewxDM5" zk-skin.js
+          fetch "https://aka.doubaocdn.com/s/mI3Q2VKTYg" zk-skin.js
+          fetch "https://aka.doubaocdn.com/s/Rb3urugpLz" zk-link.js
+          fetch "https://aka.doubaocdn.com/s/XUFaKjHgkt" zk-week.js
           fetch "https://aka.doubaocdn.com/s/fn8UeW8URr" zk-ver.js
           fetch "https://aka.doubaocdn.com/s/oUeFYopgaJ" zk-sw.js
           echo "V=$V"
-          ls -l base.html build.js zk-toc.js zk-skin.js zk-ver.js zk-sw.js zk-core.js
+          ls -l base.html build.js zk-toc.js zk-skin.js zk-link.js zk-week.js zk-ver.js zk-sw.js zk-core.js
       - name: 组装站点
         run: |
-          V=36
-          INC="zk-theme zk-data zk-content zk-bank-1 zk-bank-2 zk-bank-3 zk-bank-4 zk-bank zk-lab zk-eng-data zk-eng-data2 zk-eng zk-drill-data zk-drill-data2 zk-drill-data3 zk-form-data zk-drill zk-core zk-tools zk-parent zk-geo zk-geo2 zk-cat zk-book zk-recite zk-toc2 zk-toc3 zk-toc4 zk-toc zk-skin zk-ver"
+          V=37
+          INC="zk-theme zk-data zk-content zk-bank-1 zk-bank-2 zk-bank-3 zk-bank-4 zk-bank zk-lab zk-eng-data zk-eng-data2 zk-eng zk-drill-data zk-drill-data2 zk-drill-data3 zk-form-data zk-drill zk-core zk-tools zk-parent zk-geo zk-geo2 zk-cat zk-book zk-recite zk-toc2 zk-toc3 zk-toc4 zk-toc zk-skin zk-link zk-week zk-ver"
           node build.js
           for f in $INC; do cp "$f.js" out/; done
           printf '%s' "$V" > out/zk-ver.txt
@@ -100,7 +107,7 @@ jobs:
           printf '%s' "$TAGS" > /tmp/tags.html
           sed -i "s#</body>#$(cat /tmp/tags.html)</body>#" out/index.html
           test "$(cat out/zk-ver.txt)" = "$V" && echo "ver ok $V"
-          for f in zk-core zk-tools zk-cat zk-book zk-recite zk-toc2 zk-toc4 zk-toc zk-skin zk-ver; do printf '%s -> ' "$f"; grep -c "$f.js?v=$V" out/index.html; done
+          for f in zk-core zk-tools zk-cat zk-book zk-recite zk-toc2 zk-toc4 zk-toc zk-skin zk-link zk-week zk-ver; do printf '%s -> ' "$f"; grep -c "$f.js?v=$V" out/index.html; done
           ls -l out/
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
