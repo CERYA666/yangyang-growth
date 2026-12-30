@@ -52,7 +52,8 @@
 #     ③zk-link.js：阅读理解 / 文言文阅读两页右栏只留「课本原文」，其余卡片裁掉；
 #     ④zk-chn-classic.js：文言文分批转录本轮落盘 10 篇（达闸门，自动切新篇，余 40 篇下批续）。
 # v45 zk-link.js：右栏裁剪改先快照再删除（修复实时 NodeList removeChild 跳过兄弟卡片导致残留），并加延迟二次兜底。
-#     注意：out/zk-ver.txt 的内容必须等于 V（现在是 45），换版本时一起改。
+# v46 zk-chn-classic.js：文言文分批转录累计 19 篇（k1–k19），余 31 篇下批续。
+#     注意：out/zk-ver.txt 的内容必须等于 V（现在是 46），换版本时一起改。
 
 on:
   push:
@@ -74,7 +75,7 @@ jobs:
     steps:
       - name: 下载源码分片
         run: |
-          V=45
+          V=46
           INC="zk-theme zk-data zk-content zk-bank-1 zk-bank-2 zk-bank-3 zk-bank-4 zk-bank zk-lab zk-eng-data zk-eng-data2 zk-eng zk-drill-data zk-drill-data2 zk-drill-data3 zk-form-data zk-drill zk-core zk-tools zk-chn-text zk-chn-set zk-chn-bank zk-chn-read zk-chn-classic zk-chn-read120 zk-parent zk-geo zk-geo2 zk-cat zk-book zk-recite zk-toc2 zk-toc3 zk-toc4 zk-zbs zk-toc zk-skin zk-link zk-week zk-chn2 zk-ver"
           fetch() {
             for i in 1 2 3 4 5 6 7 8; do
@@ -115,7 +116,7 @@ jobs:
           fetch "https://aka.doubaocdn.com/s/V06qDnzlBn" zk-chn-set.js
           fetch "https://aka.doubaocdn.com/s/04U4Lxb4Y3" zk-chn-bank.js
           fetch "https://aka.doubaocdn.com/s/dfYx6xLUYE" zk-chn-read.js
-          fetch "https://aka.doubaocdn.com/s/pcQ7VsuivY" zk-chn-classic.js
+          fetch "https://aka.doubaocdn.com/s/hUg8NEdy6N" zk-chn-classic.js
           fetch "https://aka.doubaocdn.com/s/hR0Xzp3BTf" zk-chn-read120.js
           fetch "https://aka.doubaocdn.com/s/EWUQqAehUt" zk-book.js
           fetch "https://aka.doubaocdn.com/s/gUwcCOZ1lg" zk-recite.js
@@ -136,7 +137,7 @@ jobs:
           ls -l base.html build.js zk-toc.js zk-tools.js zk-chn2.js zk-chn-set.js zk-skin.js zk-link.js zk-answer.html zk-write.html zk-ver.js zk-sw.js
       - name: 组装站点
         run: |
-          V=45
+          V=46
           INC="zk-theme zk-data zk-content zk-bank-1 zk-bank-2 zk-bank-3 zk-bank-4 zk-bank zk-lab zk-eng-data zk-eng-data2 zk-eng zk-drill-data zk-drill-data2 zk-drill-data3 zk-form-data zk-drill zk-core zk-tools zk-chn-text zk-chn-set zk-chn-bank zk-chn-read zk-chn-classic zk-chn-read120 zk-parent zk-geo zk-geo2 zk-cat zk-book zk-recite zk-toc2 zk-toc3 zk-toc4 zk-zbs zk-toc zk-skin zk-link zk-week zk-chn2 zk-ver"
           node build.js
           for f in $INC; do cp "$f.js" out/; done
