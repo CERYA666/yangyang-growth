@@ -27,7 +27,7 @@ name: Deploy Zhongkao Prep Desk
 #       ——答题模板 15 条 / 答题技巧 4 组 / 每日一背 30 个考点。
 # v39 zk-link.js 的入口按钮从三行长句改成「主行 + 小字副行」两行（右栏只有 184px 宽，长句会折成三行）；其余不动。
 # v40 ①zk-link.js：「课本基础知识」卡里的课文书名全部做成可点，跳到「本学期课文」对应课次（认得出的才链，站里没有的《植树的牧羊人》《动物笑谈》保持纯文本）；
-#     ②zk-link.js：「写作方法」卡底部加入口按钮 → zk-write.html；
+#     ②zk-link.js：「写作方法」卡底部加入口按钮 → zk-write.html；按钮文案改成「答题手册 / 写作手册」+ 小字副行，允许副行自动换行，不再溢出卡面；
 #     ③新增独立页面 zk-write.html（单独 fetch + cp，不在 script 清单里）：语文写作手册，三个分栏 —— 立意十大类开头结尾 / 九种开头 + 十种结尾技法 / 二十篇原创范文逐篇拆解。
 #     注意：out/zk-ver.txt 的内容必须等于 V（现在是 40），换版本时一起改。
 
@@ -96,7 +96,7 @@ jobs:
           fetch "https://aka.doubaocdn.com/s/rOHPjJRj7C" zk-zbs.js
           fetch "https://aka.doubaocdn.com/s/7glXzjjd1y" zk-toc.js
           fetch "https://aka.doubaocdn.com/s/UfMfOLHOUv" zk-skin.js
-          fetch "https://aka.doubaocdn.com/s/fDn1kUzkbS" zk-link.js
+          fetch "https://aka.doubaocdn.com/s/lGY1v36WMk" zk-link.js
           fetch "https://aka.doubaocdn.com/s/XUFaKjHgkt" zk-week.js
           fetch "https://aka.doubaocdn.com/s/fn8UeW8URr" zk-ver.js
           fetch "https://aka.doubaocdn.com/s/oUeFYopgaJ" zk-sw.js
