@@ -9,7 +9,8 @@ name: Deploy Zhongkao Prep Desk
 # v26 占位页行标签「图表与史料」缩短，桌面不换行；重跑一次（首次构建下载分片失败）。
 # v27 我的小猫改用位图三只（橘 / 淡粉 / 怪紫），喵叫、跳、讨饭、饿死与禁养逻辑不动。
 # v28 猫舍：六只位图可选（默认小橘，换猫 10 积分，成长与陪伴天数不清零）；粮 3 分、玩具 4 分、毛刷 4 分；成长阶段手机端 3 列网格。
-# v29 新增 zk-book.js：每一科·每一学期页「今日任务」卡下方挂「教材原文（人教版）」卡，跳夸克网盘分享目录。
+# v29 新增 zk-book.js：每一科·每一学期页「今日任务」卡下方挂「教材原文」卡（先跳夸克分享目录）。
+# v30 zk-book.js 换成人民教育出版社官方电子课本：44 册书号表（六三学制初中九科），卡上给总目录 + 本册直链 + 筛选四步 + 书号。
 
 on:
   push:
@@ -66,17 +67,17 @@ jobs:
           fetch "https://aka.doubaocdn.com/s/MJk1N63Gju" zk-geo2.js
           fetch "https://aka.doubaocdn.com/s/FopDKL9OUa" zk-cat.js
           fetch "https://aka.doubaocdn.com/s/9SnkIMAmhU" zk-tools.js
-          fetch "https://aka.doubaocdn.com/s/FRXiTGZC2u" zk-book.js
+          fetch "https://aka.doubaocdn.com/s/UWFqKRtb6v" zk-book.js
           ls -l base.html build.js zk-theme.js zk-geo.js zk-geo2.js zk-cat.js zk-tools.js zk-book.js zk-core.js zk-parent.js
       - name: 组装站点
         run: |
           node build.js
           cp zk-theme.js zk-data.js zk-content.js zk-bank-1.js zk-bank-2.js zk-bank-3.js zk-bank-4.js zk-bank.js zk-lab.js zk-eng-data.js zk-eng-data2.js zk-eng.js zk-drill-data.js zk-drill-data2.js zk-drill-data3.js zk-form-data.js zk-drill.js zk-core.js zk-parent.js zk-geo.js zk-geo2.js zk-cat.js zk-tools.js zk-book.js out/
-          sed -i 's#</body>#<script src="zk-theme.js?v=29"></script><script src="zk-data.js?v=29"></script><script src="zk-content.js?v=29"></script><script src="zk-bank-1.js?v=29"></script><script src="zk-bank-2.js?v=29"></script><script src="zk-bank-3.js?v=29"></script><script src="zk-bank-4.js?v=29"></script><script src="zk-bank.js?v=29"></script><script src="zk-lab.js?v=29"></script><script src="zk-eng-data.js?v=29"></script><script src="zk-eng-data2.js?v=29"></script><script src="zk-eng.js?v=29"></script><script src="zk-drill-data.js?v=29"></script><script src="zk-drill-data2.js?v=29"></script><script src="zk-drill-data3.js?v=29"></script><script src="zk-form-data.js?v=29"></script><script src="zk-drill.js?v=29"></script><script src="zk-core.js?v=29"></script><script src="zk-tools.js?v=29"></script><script src="zk-parent.js?v=29"></script><script src="zk-geo.js?v=29"></script><script src="zk-geo2.js?v=29"></script><script src="zk-cat.js?v=29"></script><script src="zk-book.js?v=29"></script></body>#' out/index.html
-          grep -c 'zk-cat.js?v=29' out/index.html
-          grep -c 'zk-tools.js?v=29' out/index.html
-          grep -c 'zk-core.js?v=29' out/index.html
-          grep -c 'zk-book.js?v=29' out/index.html
+          sed -i 's#</body>#<script src="zk-theme.js?v=30"></script><script src="zk-data.js?v=30"></script><script src="zk-content.js?v=30"></script><script src="zk-bank-1.js?v=30"></script><script src="zk-bank-2.js?v=30"></script><script src="zk-bank-3.js?v=30"></script><script src="zk-bank-4.js?v=30"></script><script src="zk-bank.js?v=30"></script><script src="zk-lab.js?v=30"></script><script src="zk-eng-data.js?v=30"></script><script src="zk-eng-data2.js?v=30"></script><script src="zk-eng.js?v=30"></script><script src="zk-drill-data.js?v=30"></script><script src="zk-drill-data2.js?v=30"></script><script src="zk-drill-data3.js?v=30"></script><script src="zk-form-data.js?v=30"></script><script src="zk-drill.js?v=30"></script><script src="zk-core.js?v=30"></script><script src="zk-tools.js?v=30"></script><script src="zk-parent.js?v=30"></script><script src="zk-geo.js?v=30"></script><script src="zk-geo2.js?v=30"></script><script src="zk-cat.js?v=30"></script><script src="zk-book.js?v=30"></script></body>#' out/index.html
+          grep -c 'zk-cat.js?v=30' out/index.html
+          grep -c 'zk-tools.js?v=30' out/index.html
+          grep -c 'zk-core.js?v=30' out/index.html
+          grep -c 'zk-book.js?v=30' out/index.html
           ls -l out/
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
