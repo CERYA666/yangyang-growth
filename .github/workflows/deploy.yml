@@ -3,20 +3,22 @@ name: Deploy Zhongkao Prep Desk
 # 主线不变：仍用原站 base.html + mall.js + build.js 现场拼装（base.html 一字未改）。
 # v15 侧栏改墨绿；v17 物理四册填满；v18 zk-geo.js 速记清单；v19 阅读器顶栏墨绿；
 # v20 zk-geo2.js 地理专区；v21 去掉阅读器「十一滨江特供」；v22 zk-cat.js 我的小猫 + zk-chn.js 语文拼音卡。
-# v23 zk-cat.js 换代（动态/生死/领养更丑的猫/连死三只禁养七天/投喂 5-7-6）+ 新增 zk-tools.js（语文数学英语带缩进子项），下线 zk-chn.js。
+# v23 zk-cat.js 换代 + 新增 zk-tools.js（语文数学英语带缩进子项），下线 zk-chn.js。
 # v24 拼音点读改走中文语音（拼音先转汉字），加四声练习与拼读三段连读。
-# v25 道德与法治/历史/地理/生物 各挂四个占位子项（知识点·每日一练·错题复习·知识扩充）；物理/化学子项已备，站里出现这两科即自动挂上。
-# v26 占位页行标签「图表与史料」缩短，桌面不换行；重跑一次（首次构建下载分片失败）。
-# v27 我的小猫改用位图三只（橘 / 淡粉 / 怪紫），喵叫、跳、讨饭、饿死与禁养逻辑不动。
-# v28 猫舍：六只位图可选（默认小橘，换猫 10 积分，成长与陪伴天数不清零）；粮 3 分、玩具 4 分、毛刷 4 分；成长阶段手机端 3 列网格。
-# v29 新增 zk-book.js：每一科·每一学期页「今日任务」卡下方挂「教材原文」卡（先跳夸克分享目录）。
-# v30 zk-book.js 换成人民教育出版社官方电子课本：44 册书号表（六三学制初中九科），卡上给总目录 + 本册直链 + 筛选四步 + 书号。
-# v31 新增 zk-recite.js：语文「必背课文」「默写课文」做成站内背诵卡——七上 16 篇古诗文按句遮罩、点一句开一句、可朗读；默写页逐句输入比对，错字标红给正确句。
-# v32 zk-book.js 去掉打不开的「本册直链」；新增 zk-toc.js：语文七上「本学期目录」挂在教材卡下面，按课本目录原样排（六单元 + 课外古诗词，含写作/综合性学习），每条可点开看本课内容；第 9 课《从百草园到三味书屋》已做成站内精读页（结构、原文关键段、字词、写法、思考题、背第 2 段）。
-# v33 zk-toc.js：修手机端整页横向溢出（#content .zk-cols 单列改 minmax(0,1fr)），目录卡在 390 宽下 366 宽显示、箭头不丢。
-# v34 卡片改名「本学期课文」；新增 zk-toc2/3/4.js 三份精读数据片，第 1–24 课全部做成精读页（每课：写作背景 / 结构分部 / 段意与关键句短引 / 字词活用 / 注释 / 写法看点 / 思考题，背诵课带按句遮罩背卡）；zk-toc.js 渲染改为通用 KD 表，课外古诗词指向「必背课文」；字词表左栏改自适应宽，修正标签折行。
-# v35 ①新增 zk-skin.js：侧栏主色换深绿 #1A6A1A，学科页两栏从近似平分（1.02fr .98fr）改成 8:2（4fr : 1fr），次栏字号收紧、小标签不换行；②zk-toc.js 课文列表改成「绿色方格课次 + 第N课 篇名（作者）+ 一句要点」的排法（对齐家长给的样式图），页码并到要点行尾；③新增 zk-ver.js + zk-sw.js：Service Worker 让首页直取最新版，另有 zk-ver.txt 版本哨兵兜底，解决 改完版要等十分钟才刷新 的毛病。
-#    注意：out/zk-ver.txt 的内容必须等于本条 sed 注入的 ?v= 版本号（现在是 35），换版本时一起改。
+# v25 道德与法治/历史/地理/生物 各挂四个占位子项；物理/化学子项已备，站里出现这两科即自动挂上。
+# v26 占位页行标签「图表与史料」缩短，桌面不换行。
+# v27 我的小猫改用位图三只（橘 / 淡粉 / 怪紫）。
+# v28 猫舍：六只位图可选（默认小橘，换猫 10 积分，成长与陪伴天数不清零）。
+# v29 新增 zk-book.js：每一科·每一学期页「今日任务」卡下方挂「教材原文」卡。
+# v30 zk-book.js 换成人教社官方电子课本：44 册书号表（六三学制初中九科）。
+# v31 新增 zk-recite.js：语文「必背课文」「默写课文」做成站内背诵卡（按句遮罩 + 逐句默写比对）。
+# v32 zk-book.js 去掉打不开的「本册直链」；新增 zk-toc.js：语文七上「本学期目录」按课本目录原样排，每条可点开。
+# v33 zk-toc.js 修手机端整页横向溢出（#content .zk-cols 单列改 minmax(0,1fr)）。
+# v34 卡片改名「本学期课文」；新增 zk-toc2/3/4.js，第 1–24 课全部做成精读页；渲染改通用 KD 表。
+# v35 ①新增 zk-skin.js：侧栏主色换深绿 #1A6A1A，学科页两栏从近似平分改成 8:2（4fr : 1fr），次栏字号收紧；
+#     ②zk-toc.js 课文列表改成「绿色方格课次 + 第N课 篇名（作者）+ 一句要点」；③新增 zk-ver.js + zk-sw.js：Service Worker 让首页直取最新版，另有 zk-ver.txt 版本哨兵兜底，解决改完版要等十分钟才刷新的问题。
+# v36 zk-toc.js 副行去掉「· N 篇」（只剩一句要点，几篇进详情页看），副标题跟着改写；workflow 的分片清单改成数组 + 循环，以后换版本只改 V。
+#     注意：out/zk-ver.txt 的内容必须等于 V（现在是 36），换版本时一起改。
 
 on:
   push:
@@ -38,6 +40,8 @@ jobs:
     steps:
       - name: 下载源码分片
         run: |
+          V=36
+          INC="zk-theme zk-data zk-content zk-bank-1 zk-bank-2 zk-bank-3 zk-bank-4 zk-bank zk-lab zk-eng-data zk-eng-data2 zk-eng zk-drill-data zk-drill-data2 zk-drill-data3 zk-form-data zk-drill zk-core zk-tools zk-parent zk-geo zk-geo2 zk-cat zk-book zk-recite zk-toc2 zk-toc3 zk-toc4 zk-toc zk-skin zk-ver"
           fetch() {
             for i in 1 2 3 4 5; do
               if curl -fsSL --max-time 60 "$1" -o "$2"; then
@@ -78,28 +82,25 @@ jobs:
           fetch "https://aka.doubaocdn.com/s/P8OBepVdHH" zk-toc2.js
           fetch "https://aka.doubaocdn.com/s/lwysF4hGL7" zk-toc3.js
           fetch "https://aka.doubaocdn.com/s/b6DRYTUe5G" zk-toc4.js
-          fetch "https://aka.doubaocdn.com/s/gEbHLVVaSA" zk-toc.js
+          fetch "https://aka.doubaocdn.com/s/G4DL4Kinft" zk-toc.js
           fetch "https://aka.doubaocdn.com/s/bC83ewxDM5" zk-skin.js
           fetch "https://aka.doubaocdn.com/s/fn8UeW8URr" zk-ver.js
           fetch "https://aka.doubaocdn.com/s/oUeFYopgaJ" zk-sw.js
-          ls -l base.html build.js zk-theme.js zk-geo.js zk-geo2.js zk-cat.js zk-tools.js zk-book.js zk-recite.js zk-toc2.js zk-toc3.js zk-toc4.js zk-toc.js zk-skin.js zk-ver.js zk-sw.js zk-core.js zk-parent.js
+          echo "V=$V"
+          ls -l base.html build.js zk-toc.js zk-skin.js zk-ver.js zk-sw.js zk-core.js
       - name: 组装站点
         run: |
+          V=36
+          INC="zk-theme zk-data zk-content zk-bank-1 zk-bank-2 zk-bank-3 zk-bank-4 zk-bank zk-lab zk-eng-data zk-eng-data2 zk-eng zk-drill-data zk-drill-data2 zk-drill-data3 zk-form-data zk-drill zk-core zk-tools zk-parent zk-geo zk-geo2 zk-cat zk-book zk-recite zk-toc2 zk-toc3 zk-toc4 zk-toc zk-skin zk-ver"
           node build.js
-          cp zk-theme.js zk-data.js zk-content.js zk-bank-1.js zk-bank-2.js zk-bank-3.js zk-bank-4.js zk-bank.js zk-lab.js zk-eng-data.js zk-eng-data2.js zk-eng.js zk-drill-data.js zk-drill-data2.js zk-drill-data3.js zk-form-data.js zk-drill.js zk-core.js zk-parent.js zk-geo.js zk-geo2.js zk-cat.js zk-tools.js zk-book.js zk-recite.js zk-toc2.js zk-toc3.js zk-toc4.js zk-toc.js zk-skin.js zk-ver.js zk-sw.js out/
-          printf '35' > out/zk-ver.txt
-          sed -i 's#</body>#<script src="zk-theme.js?v=35"></script><script src="zk-data.js?v=35"></script><script src="zk-content.js?v=35"></script><script src="zk-bank-1.js?v=35"></script><script src="zk-bank-2.js?v=35"></script><script src="zk-bank-3.js?v=35"></script><script src="zk-bank-4.js?v=35"></script><script src="zk-bank.js?v=35"></script><script src="zk-lab.js?v=35"></script><script src="zk-eng-data.js?v=35"></script><script src="zk-eng-data2.js?v=35"></script><script src="zk-eng.js?v=35"></script><script src="zk-drill-data.js?v=35"></script><script src="zk-drill-data2.js?v=35"></script><script src="zk-drill-data3.js?v=35"></script><script src="zk-form-data.js?v=35"></script><script src="zk-drill.js?v=35"></script><script src="zk-core.js?v=35"></script><script src="zk-tools.js?v=35"></script><script src="zk-parent.js?v=35"></script><script src="zk-geo.js?v=35"></script><script src="zk-geo2.js?v=35"></script><script src="zk-cat.js?v=35"></script><script src="zk-book.js?v=35"></script><script src="zk-recite.js?v=35"></script><script src="zk-toc2.js?v=35"></script><script src="zk-toc3.js?v=35"></script><script src="zk-toc4.js?v=35"></script><script src="zk-toc.js?v=35"></script><script src="zk-skin.js?v=35"></script><script src="zk-ver.js?v=35"></script></body>#' out/index.html
-          grep -c 'zk-cat.js?v=35' out/index.html
-          grep -c 'zk-tools.js?v=35' out/index.html
-          grep -c 'zk-core.js?v=35' out/index.html
-          grep -c 'zk-book.js?v=35' out/index.html
-          grep -c 'zk-recite.js?v=35' out/index.html
-          grep -c 'zk-toc.js?v=35' out/index.html
-          grep -c 'zk-toc2.js?v=35' out/index.html
-          grep -c 'zk-toc4.js?v=35' out/index.html
-          grep -c 'zk-skin.js?v=35' out/index.html
-          grep -c 'zk-ver.js?v=35' out/index.html
-          cat out/zk-ver.txt; echo
+          for f in $INC; do cp "$f.js" out/; done
+          printf '%s' "$V" > out/zk-ver.txt
+          TAGS=""
+          for f in $INC; do TAGS="$TAGS<script src=\"$f.js?v=$V\"></script>"; done
+          printf '%s' "$TAGS" > /tmp/tags.html
+          sed -i "s#</body>#$(cat /tmp/tags.html)</body>#" out/index.html
+          test "$(cat out/zk-ver.txt)" = "$V" && echo "ver ok $V"
+          for f in zk-core zk-tools zk-cat zk-book zk-recite zk-toc2 zk-toc4 zk-toc zk-skin zk-ver; do printf '%s -> ' "$f"; grep -c "$f.js?v=$V" out/index.html; done
           ls -l out/
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
